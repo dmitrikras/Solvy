@@ -1,0 +1,9 @@
+pre-commit:
+  commands:
+    format:
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs,json,css,md,MD,yml,yaml}'
+      run: pnpm prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    oxlint:
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs}'
+      run: pnpm oxlint -c .oxlintrc.json --nextjs-plugin {staged_files}

@@ -1,0 +1,31 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+.yarn
+
+# lockfiles
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# next.js / build output
+.next
+out
+build
+dist
+coverage
+
+# generated
+next-env.d.ts
+*.tsbuildinfo
+
+# env & misc
+.env
+.env*.local
+.vercel
+.DS_Store
+*.pem
+
+# static assets
+public

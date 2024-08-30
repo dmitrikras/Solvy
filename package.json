@@ -1,0 +1,62 @@
+{
+  "name": "Solvy",
+  "version": "1.0.0",
+  "author": "Dmitri K.",
+  "description": "Solvy - claim free Sol",
+  "keywords": [
+    "solvy",
+    "solana",
+    "claim sol"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "private": true,
+  "packageManager": "pnpm@9.9.0",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "oxlint -c .oxlintrc.json --nextjs-plugin src",
+    "typecheck": "tsc --noEmit",
+    "prepare": "if [ -d .git ]; then lefthook install; fi"
+  },
+  "dependencies": {
+    "@solana/spl-token": "0.4.8",
+    "@solana/wallet-adapter-react": "0.15.35",
+    "@solana/wallet-adapter-react-ui": "0.9.35",
+    "@solana/web3.js": "1.95.3",
+    "next": "14.2.35",
+    "next-intl": "3.19.0",
+    "posthog-js": "1.160.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hot-toast": "2.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.16.2",
+    "@types/react": "18.3.5",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.20",
+    "lefthook": "1.7.14",
+    "oxlint": "0.9.1",
+    "postcss": "8.4.42",
+    "prettier": "3.3.3",
+    "prettier-plugin-tailwindcss": "0.6.6",
+    "tailwindcss": "3.4.10",
+    "typescript": "5.5.4",
+    "webpack": "5.94.0"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "@solana/wallet-standard-wallet-adapter-base>bs58": "5"
+      }
+    }
+  }
+}
