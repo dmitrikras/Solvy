@@ -19,9 +19,9 @@
 
 ## The problem
 
-Every token you have ever held on Solana lives in its own **token account**, and every one of those accounts locks up **~0.002 SOL** as a rent deposit.
+Every token you have ever held on Solana lives in its own token account, and every one of those accounts locks up **~0.002 SOL** as a rent deposit.
 
-When you sell a memecoin, swap out of a token, or send an NFT away, the balance drops to zero — **but the account stays open, and your SOL stays locked inside it.** Wallets don't close these accounts for you, and most people don't even know they exist.
+When you sell a memecoin, swap out of a token, or send an NFT away, the balance drops to zero — but the account stays open, and your SOL stays locked inside it. Wallets don't close these accounts for you, and most people don't even know they exist.
 
 After months of trading, airdrops and mints, a typical wallet collects dozens or hundreds of these empty accounts:
 
@@ -52,7 +52,7 @@ That's real money sitting idle in your own wallet.
 
 ## Fees
 
-**Solvy takes 15% of your claim amount** as a service fee to support development. The fee is added to the same claim transaction, so you see it in your wallet before approving. Closing 10 accounts reclaims ~0.02 SOL: ~0.003 SOL goes to Solvy and ~0.017 SOL (85%) comes back to you.
+Solvy takes 15% of your claim amount as a service fee to support development. The fee is added to the same claim transaction, so you see it in your wallet before approving. Closing 10 accounts reclaims ~0.02 SOL: ~0.003 SOL goes to Solvy and ~0.017 SOL (85%) comes back to you.
 
 ## How it works
 
