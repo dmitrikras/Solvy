@@ -19,7 +19,7 @@
 
 ## The problem
 
-Every token you have ever held on Solana lives in its own token account, and every one of those accounts locks up **~0.002 SOL** as a rent deposit.
+Every token you have ever held on Solana lives in its own token account, and every one of those accounts locks up ~0.002 SOL as a rent deposit.
 
 When you sell a memecoin, swap out of a token, or send an NFT away, the balance drops to zero — but the account stays open, and your SOL stays locked inside it. Wallets don't close these accounts for you, and most people don't even know they exist.
 
@@ -35,20 +35,20 @@ That's real money sitting idle in your own wallet.
 
 ## The solution
 
-**Solvy finds every empty token account in your wallet and closes it, sending the rent deposit straight back to you.**
+Solvy finds every empty token account in your wallet and closes it, sending the rent deposit straight back to you.
 
-1. **Connect** your wallet — Phantom, Backpack, Solflare or any Wallet Standard wallet.
-2. **Pick** the empty accounts you want to close. Solvy only ever shows accounts with a zero balance.
-3. **Claim** — approve one transaction and the SOL lands back in your wallet.
+1. Connect your wallet — Phantom, Backpack, Solflare or any Wallet Standard wallet.
+2. Pick the empty accounts you want to close. Solvy only ever shows accounts with a zero balance.
+3. Claim — approve one transaction and the SOL lands back in your wallet.
 
 ## Why Solvy
 
-- **🔐 Non-custodial.** Solvy never touches your keys. The transaction is built in your browser and you sign it in your own wallet, where you can review every instruction before approving.
-- **🎯 Only empty accounts.** Accounts with any balance are never shown or closed, so you can't lose tokens by accident.
-- **💸 Rent goes back to you.** Each account is closed with your wallet as the destination — the full deposit returns to you.
-- **⚡ Batched.** Up to 10 accounts are closed in a single transaction, so you pay one network fee instead of ten.
-- **🧹 A cleaner wallet.** Fewer dead accounts means a tidier wallet and a faster-loading token list.
-- **🌍 Multilingual.** Available in English, Español, Français, עברית, Русский and 中文.
+- Non-custodial. Solvy never touches your keys. The transaction is built in your browser and you sign it in your own wallet, where you can review every instruction before approving.
+- Only empty accounts. Accounts with any balance are never shown or closed, so you can't lose tokens by accident.
+- Rent goes back to you. Each account is closed with your wallet as the destination — the full deposit returns to you.
+- Batched. Up to 10 accounts are closed in a single transaction, so you pay one network fee instead of ten.
+- A cleaner wallet. Fewer dead accounts means a tidier wallet and a faster-loading token list.
+- Multilingual. Available in English, Español, Français, עברית, Русский and 中文.
 
 ## Fees
 
