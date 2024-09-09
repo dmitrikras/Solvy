@@ -1,8 +1,10 @@
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
+import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { Keypair } from '@solana/web3.js';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
   resolve: {
     alias: {
@@ -14,7 +16,8 @@ export default defineConfig({
     include: ['tests/**/*.test.tsx'],
     setupFiles: ['tests/setup.ts'],
     env: {
-      NEXT_PUBLIC_FEE_ADDRESS: 'S5B6jAdEzDtr8m5Jn7ZCLkdFTNdp9KsVLCdxJPnT7kQ',
+      ...loadEnv(mode, process.cwd(), 'DEVNET_'),
+      NEXT_PUBLIC_FEE_ADDRESS: Keypair.generate().publicKey.toBase58(),
     },
   },
-});
+}));

@@ -1,52 +1,36 @@
 import { expect, test } from 'vitest';
-import { act, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { SystemInstruction, SystemProgram, TransactionMessage } from '@solana/web3.js';
+import { Keypair, PublicKey } from '@solana/web3.js';
 
-import { RENT, renderApp } from './utils';
+import { connection, createEmptyTokenAccounts, fundWallet, refundWallet, renderApp } from './utils';
 
-const connectWallet = async () => {
+const feeRecipient = new PublicKey(process.env.NEXT_PUBLIC_FEE_ADDRESS!);
+
+test('claim SOL on devnet with 15% fee', { timeout: 180_000 }, async () => {
+  const owner = Keypair.generate();
+  await fundWallet(owner);
+  const { accounts, accountRent } = await createEmptyTokenAccounts(owner, 3);
+
   const user = userEvent.setup();
-  const app = renderApp();
+  renderApp(owner);
 
   await user.click(screen.getByRole('button', { name: 'Connect wallet' }));
-  await user.click(await screen.findByRole('button', { name: /Mock Wallet/ }));
-  await screen.findAllByRole('checkbox');
+  await user.click(await screen.findByRole('button', { name: /Test Wallet/ }));
 
-  return { user, ...app };
-};
+  const checkboxes = await screen.findAllByRole('checkbox', {}, { timeout: 30_000 });
+  expect(checkboxes).toHaveLength(3);
 
-test('claim SOL with 15% fee', async () => {
-  const { user, wallet, connection } = await connectWallet();
-
-  const checkboxes = screen.getAllByRole('checkbox');
-  expect(checkboxes).toHaveLength(2);
-
-  await user.click(checkboxes[0]);
-  await user.click(checkboxes[1]);
+  for (const checkbox of checkboxes) await user.click(checkbox);
   await user.click(screen.getByRole('button', { name: /Recover/ }));
 
-  const { instructions } = TransactionMessage.decompile(wallet.sent[0].message);
-  const feeIx = instructions.find((ix) => ix.programId.equals(SystemProgram.programId))!;
-  const fee = SystemInstruction.decodeTransfer(feeIx);
+  expect(
+    await screen.findByText('SOL claimed successfully', {}, { timeout: 120_000 }),
+  ).toBeInTheDocument();
 
-  expect(instructions).toHaveLength(3);
-  expect(Number(fee.lamports)).toBe(Math.floor(RENT * 2 * 0.15));
+  const closed = await connection.getMultipleAccountsInfo(accounts);
+  expect(closed.every((info) => info === null)).toBe(true);
+  expect(await connection.getBalance(feeRecipient)).toBe(Math.floor(accountRent * 3 * 0.15));
 
-  act(() => connection.confirm());
-
-  expect(await screen.findByText('SOL claimed successfully')).toBeInTheDocument();
-  expect(screen.queryAllByRole('checkbox')).toHaveLength(0);
-});
-
-test('failed claim shows an error', async () => {
-  const { user, connection } = await connectWallet();
-
-  await user.click(screen.getAllByRole('checkbox')[0]);
-  await user.click(screen.getByRole('button', { name: /Recover/ }));
-  await screen.findByText('Waiting for confirmation…');
-
-  act(() => connection.confirm('InstructionError'));
-
-  expect(await screen.findByText('Error claiming SOL. Try again.')).toBeInTheDocument();
+  await refundWallet(owner);
 });

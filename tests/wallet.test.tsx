@@ -9,7 +9,7 @@ test('connect and disconnect wallet', async () => {
   renderApp();
 
   await user.click(screen.getByRole('button', { name: 'Connect wallet' }));
-  await user.click(await screen.findByRole('button', { name: /Mock Wallet/ }));
+  await user.click(await screen.findByRole('button', { name: /Test Wallet/ }));
 
   await user.click(await screen.findByRole('button', { name: 'Unlink' }));
 
