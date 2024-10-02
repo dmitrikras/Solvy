@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useTranslations } from 'next-intl';
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
-
-import type { EmptyTokenAccount } from '../types';
 import { Collector } from '../services/collector';
+import type { EmptyTokenAccount } from '../types';
 
 const MAX_ACCOUNTS_PER_TX = 10;
 const RENT_PER_ACCOUNT_SOL = 0.002;

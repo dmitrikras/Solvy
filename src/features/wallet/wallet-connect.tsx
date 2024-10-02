@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import posthog from 'posthog-js';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { useWalletModal } from '@solana/wallet-adapter-react-ui';
-import { useTranslations } from 'next-intl';
 import { IconWallet } from '@/shared/icons';
 import { getShortAddress } from '@/lib/utils/utils';
 
@@ -51,11 +51,11 @@ export const WalletConnect = () => {
   return (
     <button
       type="button"
+      className="btn btn-sm btn-primary"
       onClick={() => {
         posthog.capture('connect_wallet_clicked', { location: 'header' });
         setModalOpen(true);
       }}
-      className="btn btn-sm btn-primary"
     >
       <IconWallet className="size-4" />
       <span className="sr-only sm:not-sr-only">{t('walletConnect')}</span>

@@ -1,5 +1,4 @@
 import { getRequestConfig } from 'next-intl/server';
-
 import { getUserLocale } from '@/features/i18n/server';
 
 export default getRequestConfig(async () => {
