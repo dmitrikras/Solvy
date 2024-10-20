@@ -5,7 +5,6 @@ import { ConnectionContext, WalletProvider } from '@solana/wallet-adapter-react'
 import { WalletModalProvider } from '@solana/wallet-adapter-react-ui';
 import { BaseWalletAdapter, WalletReadyState, type WalletName } from '@solana/wallet-adapter-base';
 import { Connection, Keypair, PublicKey, VersionedTransaction } from '@solana/web3.js';
-
 import HomePage from '@/app/page';
 import { Header } from '@/layout/header';
 import en from '@/features/i18n/translations/en.json';
