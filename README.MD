@@ -12,7 +12,6 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-14F195" />
 </p>
-
 </div>
 
 ---
@@ -37,7 +36,7 @@ That's real money sitting idle in your own wallet.
 
 Solvy finds every empty token account in your wallet and closes it, sending the rent deposit straight back to you.
 
-1. Connect your wallet — Phantom, Backpack, Solflare or any Wallet Standard wallet.
+1. Connect your wallet — Phantom, Backpack, Solflare or any wallet.
 2. Pick the empty accounts you want to close. Solvy only ever shows accounts with a zero balance.
 3. Claim — approve one transaction and the SOL lands back in your wallet.
 
@@ -65,9 +64,9 @@ Under the hood Solvy:
 
 ## Tech stack
 
-- [Next.js 14](https://nextjs.org) (App Router) · React 18 · TypeScript
+- [Next.js 14](https://nextjs.org) · React 18 · TypeScript
 - [@solana/web3.js](https://github.com/solana-labs/solana-web3.js) · [@solana/spl-token](https://github.com/solana-labs/solana-program-library) · [Solana Wallet Adapter](https://github.com/anza-xyz/wallet-adapter)
-- [Tailwind CSS](https://tailwindcss.com) · [next-intl](https://next-intl-docs.vercel.app)
+- [Tailwind CSS](https://tailwindcss.com) · [next-intl](https://next-intl.dev)
 
 ## Author
 

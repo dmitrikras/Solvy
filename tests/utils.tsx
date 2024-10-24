@@ -1,6 +1,6 @@
-import { render } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { Toaster } from 'react-hot-toast';
+import { render } from '@testing-library/react';
 import { ConnectionContext, WalletProvider } from '@solana/wallet-adapter-react';
 import { WalletModalProvider } from '@solana/wallet-adapter-react-ui';
 import { BaseWalletAdapter, WalletReadyState, type WalletName } from '@solana/wallet-adapter-base';
